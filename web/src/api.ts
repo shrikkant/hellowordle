@@ -4,7 +4,16 @@ import { getToken } from './game/storage';
 // Same-origin: Next.js rewrites proxy /api/* to the NestJS server.
 const API_BASE = '';
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+export class ApiError extends Error {
+  constructor(
+    path: string,
+    public readonly status: number,
+  ) {
+    super(`API ${path} failed: ${status}`);
+  }
+}
+
+export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
   const res = await fetch(`${API_BASE}${path}`, {
     ...options,
@@ -14,7 +23,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
       ...options.headers,
     },
   });
-  if (!res.ok) throw new Error(`API ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(path, res.status);
   return res.json();
 }
 

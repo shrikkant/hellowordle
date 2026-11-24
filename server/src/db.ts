@@ -14,6 +14,9 @@ export async function initDb(): Promise<void> {
       picture TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
+    -- Grants access to /api/admin/*. There is no UI for this on purpose:
+    --   UPDATE users SET is_admin = true WHERE email = '...';
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT false;
     CREATE TABLE IF NOT EXISTS games (
       user_id TEXT NOT NULL REFERENCES users(id),
       puzzle_number INTEGER NOT NULL,
@@ -23,6 +26,8 @@ export async function initDb(): Promise<void> {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
       PRIMARY KEY (user_id, puzzle_number)
     );
+    -- The admin dashboard buckets games by day.
+    CREATE INDEX IF NOT EXISTS games_created_at ON games (created_at);
     CREATE TABLE IF NOT EXISTS deletion_requests (
       id BIGSERIAL PRIMARY KEY,
       email TEXT NOT NULL,

@@ -21,6 +21,7 @@ Server listens on `http://localhost:3000/api` (port via `PORT`).
 | `GOOGLE_CLIENT_ID` | OAuth 2.0 Web client ID used to verify Google ID tokens |
 | `JWT_SECRET` | Secret for signing app JWTs (set a long random string) |
 | `PORT` | HTTP port, default 3000 |
+| `ADMIN_TZ` | Time zone for per-day figures on the admin dashboard, default `Asia/Kolkata` |
 
 The server boots without `GOOGLE_CLIENT_ID`, but `/api/auth/google` will return a 500 with a clear message until it is set.
 
@@ -41,3 +42,21 @@ All routes are prefixed `/api`. Authenticated routes take `Authorization: Bearer
 - `GET /api/me` — current user.
 - `POST /api/games` — body `{ puzzleNumber, won, guesses (1–6 or null on loss), board: string[] }`. Idempotent per (user, puzzle): only the first result for a puzzle counts.
 - `GET /api/stats` — `{ played, winPct, currentStreak, maxStreak, distribution: {1..6} }`. Streaks count consecutive won puzzle numbers; a loss or a skipped day breaks them.
+
+## Admin
+
+The web app serves a dashboard at `/admin` (daily active users, sign-ups, games, recent activity, user list, pending deletion requests). It is backed by three read-only routes that require an admin user:
+
+- `GET /api/admin/overview?days=7|30|90` — totals, active-user counts, and a per-day series.
+- `GET /api/admin/users?q=&limit=&offset=` — users with game counts, most recently active first.
+- `GET /api/admin/activity?limit=` — most recently finished games.
+
+Admin is a flag on the user row, granted by hand. The user must have signed in once so the row exists:
+
+```sql
+UPDATE users SET is_admin = true WHERE email = 'you@example.com';
+```
+
+The flag is checked on every request, so it takes effect (and can be revoked) without signing in again.
+
+"Active" means a signed-in user finished a puzzle that day — the server records nothing else, so anonymous play is not counted. Days are bucketed in `ADMIN_TZ` (default `Asia/Kolkata`).
