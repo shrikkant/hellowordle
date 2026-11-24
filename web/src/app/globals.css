@@ -361,6 +361,23 @@ body {
 }
 .dist-bar.highlight { background: var(--correct); }
 .dist-bar.full { width: 100%; }
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px auto 0;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 999px;
+  background: var(--correct);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.share-btn:active { opacity: 0.8; }
 .stats .signin-cta {
   margin-top: 24px;
   text-align: center;

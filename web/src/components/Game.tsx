@@ -1,10 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getAnswer, getPuzzleDate, getPuzzleNumber, isValidWord, keyboardStates } from '../game/logic';
+import { evaluateGuess, getAnswer, getPuzzleDate, getPuzzleNumber, isValidWord, keyboardStates } from '../game/logic';
 import type { GameStatus } from '../game/logic';
 import { getLocalStats, getResults, loadGame, recordResult, saveGame } from '../game/storage';
 import type { SavedGame, Stats } from '../game/storage';
+import { shareResult } from '../game/share';
 import { fetchGame, fetchStats, postGame } from '../api';
 import { gtmEvent } from '../gtm';
 import { useGoogleAuth } from '../useGoogleAuth';
@@ -242,6 +243,23 @@ export default function Game() {
     [animateRowIndex, startReplay]
   );
 
+  const onShare = useCallback(async () => {
+    const won = status === 'won';
+    try {
+      const outcome = await shareResult(
+        puzzleNumber,
+        guesses.map((g) => evaluateGuess(g, answer)),
+        won
+      );
+      if (outcome === 'cancelled') return;
+      if (outcome === 'copied') toast('Result image copied');
+      if (outcome === 'downloaded') toast('Result image saved');
+      gtmEvent('share', { puzzle_number: puzzleNumber, won, method: outcome });
+    } catch {
+      toast('Could not share');
+    }
+  }, [puzzleNumber, guesses, answer, status, toast]);
+
   const stats = user && serverStats ? serverStats : getLocalStats();
   const todayWin = status === 'won' ? guesses.length : null;
 
@@ -310,6 +328,7 @@ export default function Game() {
           stats={stats}
           user={user}
           highlightGuess={todayWin}
+          onShare={status !== 'playing' ? onShare : undefined}
           onClose={() => setShowStats(false)}
           configured={configured}
           renderButton={renderButton}

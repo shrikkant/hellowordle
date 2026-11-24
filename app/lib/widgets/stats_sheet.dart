@@ -20,7 +20,9 @@ class StatsView {
 }
 
 void showStatsSheet(BuildContext context,
-    {required Future<StatsView> Function() load, int? highlightGuess}) {
+    {required Future<StatsView> Function() load,
+    int? highlightGuess,
+    VoidCallback? onShare}) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
@@ -36,7 +38,10 @@ void showStatsSheet(BuildContext context,
             return const Center(
                 child: CircularProgressIndicator(color: absentSlate));
           }
-          return _Stats(stats: snap.data!, highlightGuess: highlightGuess);
+          return _Stats(
+              stats: snap.data!,
+              highlightGuess: highlightGuess,
+              onShare: onShare);
         },
       ),
     ),
@@ -44,9 +49,12 @@ void showStatsSheet(BuildContext context,
 }
 
 class _Stats extends StatelessWidget {
-  const _Stats({required this.stats, this.highlightGuess});
+  const _Stats({required this.stats, this.highlightGuess, this.onShare});
   final StatsView stats;
   final int? highlightGuess;
+
+  /// Set once the current puzzle is finished.
+  final VoidCallback? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +105,25 @@ class _Stats extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 for (var i = 0; i < 6; i++) _bar(i, maxCount),
+                if (onShare != null) ...[
+                  const SizedBox(height: 24),
+                  Center(
+                    child: FilledButton.icon(
+                      onPressed: onShare,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: correctTeal,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 32, vertical: 14),
+                        textStyle: const TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.bold),
+                      ),
+                      icon: const Icon(Icons.ios_share, size: 20),
+                      iconAlignment: IconAlignment.end,
+                      label: const Text('Share'),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

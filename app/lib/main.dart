@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import 'api.dart';
 import 'game.dart';
+import 'share.dart';
 import 'store.dart';
 import 'theme.dart';
 import 'widgets/archive.dart';
@@ -268,7 +269,19 @@ class _GameScreenState extends State<GameScreen> {
       highlightGuess: (g != null && g.status == GameStatus.won)
           ? g.guesses.length
           : null,
+      onShare: (g != null && g.isOver && !_busy) ? () => _share(g) : null,
     );
+  }
+
+  Future<void> _share(GameState g) async {
+    final box = context.findRenderObject() as RenderBox?;
+    final origin =
+        box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+    try {
+      await shareResult(g, origin: origin);
+    } catch (_) {
+      if (mounted) _toast('Could not share');
+    }
   }
 
   Future<void> _signIn() async {
