@@ -79,7 +79,9 @@ body {
   display: grid;
   grid-template-rows: repeat(6, 1fr);
   gap: 5px;
-  width: min(350px, 88vw);
+  /* The last term shrinks the board on short screens (header + game tabs +
+     keyboard take ~320px) instead of letting its bottom rows clip. */
+  width: min(350px, 88vw, calc((100dvh - 320px) * 5 / 6));
   aspect-ratio: 5 / 6;
 }
 .board-row {
@@ -731,3 +733,160 @@ body {
   cursor: pointer;
 }
 .admin-pager button:disabled { opacity: 0.45; cursor: default; }
+
+/* Game switcher under the header */
+.game-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 16px 0;
+  flex-shrink: 0;
+}
+.game-tabs a {
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+  text-decoration: none;
+}
+.game-tabs a:hover { background: #f1f5f9; }
+.game-tabs a.active { background: var(--text); color: #fff; }
+
+/* Chaukdi — four groups of four.
+   The four levels run light to dark and from warm to cool, so they stay apart
+   by lightness alone; each solved row also carries 1-4 pips. */
+:root {
+  --ck-1: #f2b53a;
+  --ck-2: #62aaea;
+  --ck-3: #0e7c86;
+  --ck-4: #33306b;
+  --ck-tile: #eef2f6;
+}
+.ck {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 12px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.ck-prompt { font-size: 15px; font-weight: 600; color: #475569; margin-bottom: 12px; }
+.ck-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(62px, 11.5vh, 84px);
+  gap: 8px;
+  width: 100%;
+  max-width: 460px;
+}
+.ck-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ck-tile);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  /* Shrinks with the word so even ten letters fit a 320px phone. */
+  font-size: min(17px, calc(((100cqw - 24px) / 4 - 10px) / (var(--len) * 0.72)));
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 120ms, color 120ms, transform 120ms, box-shadow 120ms;
+}
+.ck-tile:active { transform: scale(0.95); }
+.ck-tile.selected {
+  background: var(--absent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+}
+.ck-tile.hop { animation: ck-hop 320ms ease-out both; animation-delay: calc(var(--i) * 90ms); }
+.ck-tile.shake { animation: shake 450ms; }
+@keyframes ck-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-10px); }
+}
+.ck-solved {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  animation: ck-lock 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes ck-lock {
+  from { transform: scale(0.94); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+.ck-solved-title { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.2; }
+.ck-solved-words { font-size: 14px; font-weight: 500; line-height: 1.2; }
+.ck-l1 { background: var(--ck-1); color: var(--text); }
+.ck-l2 { background: var(--ck-2); color: var(--text); }
+.ck-l3 { background: var(--ck-3); color: #fff; }
+.ck-l4 { background: var(--ck-4); color: #fff; }
+.ck-pips { position: absolute; top: 8px; left: 10px; display: flex; gap: 3px; }
+.ck-pips i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.75; }
+.ck-lives {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+.ck-lives i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--absent);
+  transition: transform 300ms, background 300ms;
+}
+.ck-lives i.spent { background: var(--border-empty); transform: scale(0.55); }
+.ck-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+.ck-btn {
+  padding: 11px 22px;
+  border: 1.5px solid var(--border-filled);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity 120ms, background 120ms;
+}
+.ck-btn:active:not(:disabled) { opacity: 0.7; }
+.ck-btn:disabled { opacity: 0.4; cursor: default; }
+.ck-btn.primary { background: var(--correct); border-color: var(--correct); color: #fff; }
+.ck-done { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.ck-result { font-size: 16px; font-weight: 700; }
+.ck-example { min-height: 64px; margin-bottom: 10px; animation: none; }
+.ck-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 20px; }
+.ck-legend-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ck-legend-chip .ck-pips { position: static; width: 30px; }
+@media (prefers-reduced-motion: reduce) {
+  .ck-tile.hop, .ck-tile.shake, .ck-solved { animation: none; }
+}

@@ -49,3 +49,14 @@ Three parts:
 - On finish (win/lose): show toast with answer on loss; after ~1.5s auto-open stats view. Post result to server if signed in.
 - Keyboard input: physical keys work on web too (a–z, Enter, Backspace).
 - Local stats mirror server shape in localStorage/shared_preferences; merged view not required — server stats shown when signed in, local otherwise.
+
+## Chaukdi (second game — four groups of four)
+- Original Wordbaazi game: our own name, palette and puzzles. Never copy groups, colours or copy from another publisher's grouping game.
+- Rules: 16 words, four hidden groups of four. Select four, Submit. A wrong guess costs one of 4 lives; "One away!" when three of the four share a group; a repeated guess costs nothing. All four found = win; no lives = loss, and the missed groups are revealed one at a time.
+- Puzzles: `shared/chaukdi/puzzles.json` is the source of truth (groups listed level 1 easiest → level 4 trickiest; every word used once across the bank). `node shared/chaukdi/build.js` validates it and writes the embedded copies (`web/src/chaukdi/puzzles.ts`, `app/assets/chaukdi.json`) with a fixed opening tile order. Quality rules are in that script's header; every new puzzle also needs a blind solve by someone who has not seen the answers.
+- Daily puzzle: own numbering, independent of the word game. Puzzle #1 is the `EPOCH` date in `web/src/chaukdi/logic.ts`; the bank wraps with modulo.
+- Level colours run light → dark so they differ by lightness, not hue: `#f2b53a` marigold, `#62aaea` sky, `#0e7c86` peacock, `#33306b` indigo. Solved rows also carry 1–4 pips. Selected tile = charcoal `#3d4451` with white text.
+- Motion: selected tiles hop in turn on Submit; a correct four slide into one row, then lock into the coloured group bar; a wrong four shake and a life pip shrinks; Shuffle glides tiles to their new places.
+- Stats: Played / Win % / streaks as in the word game; distribution is wins by mistakes made (0–3). Stored locally under `wb-chaukdi-*`.
+- API (Bearer): `POST /api/chaukdi/games` `{ puzzleNumber, won, mistakes: 0-4, board: string[4][] }` (idempotent per user+puzzle) → `{ ok: true }`; `GET /api/chaukdi/games/:puzzleNumber` → `{ found, won, mistakes, board }`; `GET /api/chaukdi/stats` → same shape as `/api/stats` with `distribution: {0..3}`. Table `chaukdi_games(user_id, puzzle_number, won, mistakes, board_json, created_at)`.
+- Web route `/chaukdi`; a Word / Chaukdi switcher sits under the header on both games. Not yet in the Flutter app.

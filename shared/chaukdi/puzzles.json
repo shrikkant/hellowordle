@@ -1,0 +1,242 @@
+[
+  { "groups": [
+    { "title": "Indian breads", "words": ["NAAN", "ROTI", "PARATHA", "KULCHA"] },
+    { "title": "Heard in cricket commentary", "words": ["DUCK", "MAIDEN", "SLIP", "GULLY"] },
+    { "title": "___LIGHT", "words": ["MOON", "SUN", "TORCH", "FLASH"] },
+    { "title": "Birds in disguise", "words": ["CRANE", "KITE", "SWALLOW", "HAWK"] }
+  ] },
+  { "groups": [
+    { "title": "Chess pieces", "words": ["BISHOP", "ROOK", "KNIGHT", "PAWN"] },
+    { "title": "Spices", "words": ["CUMIN", "CLOVE", "PEPPER", "CARDAMOM"] },
+    { "title": "Colours on the Indian flag", "words": ["SAFFRON", "WHITE", "GREEN", "BLUE"] },
+    { "title": "Hiding a number", "words": ["WEIGHT", "STONE", "OFTEN", "NETWORK"] }
+  ] },
+  { "groups": [
+    { "title": "Planets", "words": ["VENUS", "SATURN", "NEPTUNE", "JUPITER"] },
+    { "title": "Metals", "words": ["MERCURY", "IRON", "COPPER", "ZINC"] },
+    { "title": "___MAN superheroes", "words": ["SPIDER", "AQUA", "SUPER", "ANT"] },
+    { "title": "Things with rings", "words": ["TREE", "CIRCUS", "PHONE", "ONION"] }
+  ] },
+  { "groups": [
+    { "title": "Shah Rukh Khan films", "words": ["DON", "RAEES", "PATHAAN", "JAWAN"] },
+    { "title": "The one in charge", "words": ["BOSS", "CHIEF", "LEADER", "CAPTAIN"] },
+    { "title": "Parts of a river", "words": ["MOUTH", "BANK", "BED", "DELTA"] },
+    { "title": "Sound like letters", "words": ["BEE", "TEA", "QUEUE", "WHY"] }
+  ] },
+  { "groups": [
+    { "title": "Mithai", "words": ["LADDU", "JALEBI", "RASGULLA", "HALWA"] },
+    { "title": "Indian rivers", "words": ["GANGA", "YAMUNA", "KAVERI", "GODAVARI"] },
+    { "title": "Ranbir Kapoor films", "words": ["BARFI", "ROCKSTAR", "SANJU", "ANIMAL"] },
+    { "title": "Silent first letter", "words": ["KNIFE", "WRITE", "HOUR", "GNAT"] }
+  ] },
+  { "groups": [
+    { "title": "Gemstones", "words": ["PEARL", "GARNET", "EMERALD", "TOPAZ"] },
+    { "title": "Snakes", "words": ["ADDER", "VIPER", "MAMBA", "KRAIT"] },
+    { "title": "Islands of Southeast Asia", "words": ["BALI", "SUMATRA", "BORNEO", "PHUKET"] },
+    { "title": "Programming languages", "words": ["PYTHON", "JAVA", "RUBY", "SWIFT"] }
+  ] },
+  { "groups": [
+    { "title": "Cleaning the house", "words": ["MOP", "DUST", "SCRUB", "SWEEP"] },
+    { "title": "Cricket shots", "words": ["HOOK", "PULL", "DRIVE", "CUT"] },
+    { "title": "IPL team names end with", "words": ["ROYALS", "KINGS", "CAPITALS", "INDIANS"] },
+    { "title": "Cricketers' nicknames", "words": ["JUMBO", "DADA", "HITMAN", "GABBAR"] }
+  ] },
+  { "groups": [
+    { "title": "Fruits", "words": ["GUAVA", "PAPAYA", "LITCHI", "BANANA"] },
+    { "title": "Fuels", "words": ["PETROL", "KEROSENE", "COAL", "ETHANOL"] },
+    { "title": "Palindromes", "words": ["MADAM", "KAYAK", "LEVEL", "NOON"] },
+    { "title": "Fashion brands", "words": ["MANGO", "ZARA", "GAP", "DIESEL"] }
+  ] },
+  { "groups": [
+    { "title": "Indian states", "words": ["GOA", "KERALA", "PUNJAB", "BIHAR"] },
+    { "title": "In a cricket kit bag", "words": ["BAT", "PADS", "GLOVES", "HELMET"] },
+    { "title": "Things with wings", "words": ["PLANE", "ANGEL", "MOTH", "FAIRY"] },
+    { "title": "Teas", "words": ["ASSAM", "DARJEELING", "OOLONG", "MATCHA"] }
+  ] },
+  { "groups": [
+    { "title": "Indian instruments", "words": ["TABLA", "SITAR", "SAROD", "DHOLAK"] },
+    { "title": "Materials", "words": ["METAL", "WOOD", "GLASS", "PLASTIC"] },
+    { "title": "Father", "words": ["POP", "DAD", "PAPA", "BABA"] },
+    { "title": "Music genres", "words": ["RAP", "JAZZ", "FOLK", "BLUES"] }
+  ] },
+  { "groups": [
+    { "title": "South Indian breakfast", "words": ["DOSA", "IDLI", "VADA", "UPMA"] },
+    { "title": "Dals", "words": ["MOONG", "MASOOR", "TOOR", "URAD"] },
+    { "title": "In an Indian kitchen", "words": ["TAWA", "KADAI", "BELAN", "CHIMTA"] },
+    { "title": "English words that mean something else in Hindi", "words": ["DIN", "LOG", "BUS", "BAND"] }
+  ] },
+  { "groups": [
+    { "title": "Metro cities", "words": ["MUMBAI", "DELHI", "CHENNAI", "KOLKATA"] },
+    { "title": "Hill stations", "words": ["SHIMLA", "OOTY", "MANALI", "MUNNAR"] },
+    { "title": "Ways to hit", "words": ["SLAP", "KICK", "JAB", "SMACK"] },
+    { "title": "Tata cars", "words": ["NANO", "PUNCH", "SAFARI", "HARRIER"] }
+  ] },
+  { "groups": [
+    { "title": "Airlines", "words": ["INDIGO", "AKASA", "QANTAS", "EMIRATES"] },
+    { "title": "Shades of blue", "words": ["NAVY", "ROYAL", "COBALT", "AZURE"] },
+    { "title": "Army ranks", "words": ["MAJOR", "GENERAL", "PRIVATE", "COLONEL"] },
+    { "title": "Written in sheet music", "words": ["MINOR", "SHARP", "FLAT", "NATURAL"] }
+  ] },
+  { "groups": [
+    { "title": "Wedding functions", "words": ["BARAAT", "MEHNDI", "SANGEET", "HALDI"] },
+    { "title": "The Jungle Book", "words": ["BALOO", "BAGHEERA", "MOWGLI", "KAA"] },
+    { "title": "In the masala dabba", "words": ["JEERA", "HING", "ELAICHI", "DALCHINI"] },
+    { "title": "Say it twice", "words": ["YO", "TUK", "POM", "BON"] }
+  ] },
+  { "groups": [
+    { "title": "On a football pitch", "words": ["GOAL", "CORNER", "PENALTY", "OFFSIDE"] },
+    { "title": "On a cricket scorecard", "words": ["RUNS", "WICKETS", "OVERS", "EXTRAS"] },
+    { "title": "Disgusting", "words": ["NASTY", "VILE", "ICKY", "FOUL"] },
+    { "title": "Words for numbers", "words": ["DOZEN", "SCORE", "LAKH", "GROSS"] }
+  ] },
+  { "groups": [
+    { "title": "Zodiac signs", "words": ["LEO", "VIRGO", "LIBRA", "GEMINI"] },
+    { "title": "At school", "words": ["PRINCIPAL", "TEACHER", "LIBRARIAN", "WARDEN"] },
+    { "title": "South Indian blockbusters", "words": ["JAILER", "KABALI", "PUSHPA", "BAAHUBALI"] },
+    { "title": "Hiding an animal", "words": ["DOGMA", "COWARD", "BRAT", "GRAPE"] }
+  ] },
+  { "groups": [
+    { "title": "Royal trappings", "words": ["THRONE", "SCEPTRE", "PALACE", "TIARA"] },
+    { "title": "Card games", "words": ["RUMMY", "POKER", "BLUFF", "SNAP"] },
+    { "title": "Anagrams of each other", "words": ["POST", "SPOT", "TOPS", "OPTS"] },
+    { "title": "At the dentist", "words": ["BRIDGE", "CROWN", "FILLING", "BRACES"] }
+  ] },
+  { "groups": [
+    { "title": "Street snacks", "words": ["SAMOSA", "PAKORA", "KACHORI", "MOMO"] },
+    { "title": "Rain", "words": ["DRIZZLE", "SHOWER", "DOWNPOUR", "MONSOON"] },
+    { "title": "In an Indian bathroom", "words": ["BUCKET", "MUG", "TAP", "GEYSER"] },
+    { "title": "TEA___", "words": ["CUP", "POT", "BAG", "SPOON"] }
+  ] },
+  { "groups": [
+    { "title": "Vegetables", "words": ["PUMPKIN", "OKRA", "BRINJAL", "RADISH"] },
+    { "title": "Racket sports", "words": ["TENNIS", "BADMINTON", "SQUASH", "PADEL"] },
+    { "title": "India's Olympic medallists", "words": ["SINDHU", "CHOPRA", "BINDRA", "NEHWAL"] },
+    { "title": "Hiding a Hindi number", "words": ["CANTEEN", "CHARM", "NAUGHTY", "DASH"] }
+  ] },
+  { "groups": [
+    { "title": "Currencies", "words": ["RUPEE", "YEN", "EURO", "DINAR"] },
+    { "title": "Units of weight", "words": ["POUND", "OUNCE", "TON", "GRAM"] },
+    { "title": "___ Kumar", "words": ["AKSHAY", "KISHORE", "DILIP", "MANOJ"] },
+    { "title": "Keyboard symbols", "words": ["HASH", "AMPERSAND", "STAR", "PERCENT"] }
+  ] },
+  { "groups": [
+    { "title": "On your toast", "words": ["BUTTER", "HONEY", "MARMALADE", "CHEESE"] },
+    { "title": "Messaging apps", "words": ["TELEGRAM", "WHATSAPP", "SNAPCHAT", "DISCORD"] },
+    { "title": "On Indian roads", "words": ["JAM", "HORN", "CHALLAN", "SIGNAL"] },
+    { "title": "Silent B", "words": ["COMB", "DEBT", "LAMB", "DOUBT"] }
+  ] },
+  { "groups": [
+    { "title": "Mughal emperors", "words": ["AKBAR", "BABUR", "HUMAYUN", "JAHANGIR"] },
+    { "title": "Royal titles", "words": ["EMPEROR", "SULTAN", "RAJA", "NAWAB"] },
+    { "title": "In a geometry box", "words": ["PROTRACTOR", "DIVIDER", "RULER", "ERASER"] },
+    { "title": "Where you find a needle", "words": ["COMPASS", "PINE", "SYRINGE", "HAYSTACK"] }
+  ] },
+  { "groups": [
+    { "title": "Greek letters", "words": ["ALPHA", "BETA", "GAMMA", "OMEGA"] },
+    { "title": "Awards", "words": ["OSCAR", "GRAMMY", "EMMY", "FILMFARE"] },
+    { "title": "Dances", "words": ["TANGO", "FOXTROT", "WALTZ", "SALSA"] },
+    { "title": "Pilot's alphabet", "words": ["BRAVO", "ECHO", "SIERRA", "HOTEL"] }
+  ] },
+  { "groups": [
+    { "title": "Indian outfits", "words": ["SAREE", "KURTA", "LEHENGA", "SHERWANI"] },
+    { "title": "Jewellery", "words": ["BANGLE", "ANKLET", "EARRING", "NECKLACE"] },
+    { "title": "Fabrics", "words": ["COTTON", "KHADI", "LINEN", "DENIM"] },
+    { "title": "Cadbury chocolates", "words": ["SILK", "GEMS", "PERK", "BOURNVILLE"] }
+  ] },
+  { "groups": [
+    { "title": "On the water", "words": ["YACHT", "CANOE", "FERRY", "RAFT"] },
+    { "title": "Indian scientists and mathematicians", "words": ["RAMAN", "KALAM", "BHABHA", "RAMANUJAN"] },
+    { "title": "Audio brands", "words": ["BOSE", "SONY", "JBL", "BOAT"] },
+    { "title": "___SHIP", "words": ["FRIEND", "SCHOLAR", "CHAMPION", "MEMBER"] }
+  ] },
+  { "groups": [
+    { "title": "Colours", "words": ["PURPLE", "MAROON", "BROWN", "GREY"] },
+    { "title": "Roads", "words": ["STREET", "LANE", "AVENUE", "FLYOVER"] },
+    { "title": "In a deck of cards", "words": ["SPADE", "JACK", "ACE", "CLUB"] },
+    { "title": "One-word Hindi films", "words": ["QUEEN", "PINK", "HIGHWAY", "FASHION"] }
+  ] },
+  { "groups": [
+    { "title": "Kids' TV favourites", "words": ["BHEEM", "MOTU", "DORAEMON", "SHINCHAN"] },
+    { "title": "Relatives", "words": ["MAMA", "NANI", "DADI", "CHACHI"] },
+    { "title": "Fictional detectives", "words": ["BYOMKESH", "FELUDA", "SHERLOCK", "POIROT"] },
+    { "title": "Pran's comic characters", "words": ["CHACHA", "SABU", "PINKI", "BILLOO"] }
+  ] },
+  { "groups": [
+    { "title": "Coffees", "words": ["LATTE", "MOCHA", "ESPRESSO", "AMERICANO"] },
+    { "title": "Farm work", "words": ["HARVEST", "PLOUGH", "WEED", "SOW"] },
+    { "title": "Photo edits", "words": ["CROP", "FILTER", "ROTATE", "BLUR"] },
+    { "title": "Female animals", "words": ["EWE", "MARE", "HEN", "VIXEN"] }
+  ] },
+  { "groups": [
+    { "title": "Languages of India", "words": ["HINDI", "URDU", "SANSKRIT", "PALI"] },
+    { "title": "Keyboard keys", "words": ["SHIFT", "ESCAPE", "SPACE", "DELETE"] },
+    { "title": "In a web browser", "words": ["TAB", "BOOKMARK", "COOKIE", "HISTORY"] },
+    { "title": "Restaurant cuisines", "words": ["MUGHLAI", "PUNJABI", "CHETTINAD", "UDUPI"] }
+  ] },
+  { "groups": [
+    { "title": "Gases", "words": ["OXYGEN", "HELIUM", "ARGON", "NEON"] },
+    { "title": "States of matter", "words": ["SOLID", "LIQUID", "GAS", "PLASMA"] },
+    { "title": "Disney heroines", "words": ["ELSA", "MOANA", "MULAN", "BELLE"] },
+    { "title": "Detergents", "words": ["TIDE", "ARIEL", "NIRMA", "WHEEL"] }
+  ] },
+  { "groups": [
+    { "title": "Flowers", "words": ["LILY", "JASMINE", "MARIGOLD", "TULIP"] },
+    { "title": "Tools", "words": ["HAMMER", "DRILL", "PLIERS", "SPANNER"] },
+    { "title": "Directions", "words": ["RIGHT", "UP", "DOWN", "AHEAD"] },
+    { "title": "Past tenses in disguise", "words": ["ROSE", "SAW", "LEFT", "BIT"] }
+  ] },
+  { "groups": [
+    { "title": "Homes", "words": ["VILLA", "COTTAGE", "HUT", "IGLOO"] },
+    { "title": "Hair products", "words": ["OIL", "SERUM", "GEL", "MOUSSE"] },
+    { "title": "Criminals", "words": ["ROBBER", "BANDIT", "CROOK", "GANGSTER"] },
+    { "title": "English words borrowed from Hindi", "words": ["SHAMPOO", "BUNGALOW", "THUG", "LOOT"] }
+  ] },
+  { "groups": [
+    { "title": "Parts of a book", "words": ["SPINE", "COVER", "CHAPTER", "PREFACE"] },
+    { "title": "Fingers", "words": ["INDEX", "THUMB", "RING", "MIDDLE"] },
+    { "title": "Boxing match", "words": ["ROUND", "BELL", "REFEREE", "KNOCKOUT"] },
+    { "title": "Sound like body parts", "words": ["KNOWS", "HEAL", "WASTE", "TOW"] }
+  ] },
+  { "groups": [
+    { "title": "Goodbyes", "words": ["TATA", "CIAO", "ADIEU", "ALVIDA"] },
+    { "title": "Exams", "words": ["QUIZ", "VIVA", "MOCK", "ORAL"] },
+    { "title": "Cricket words", "words": ["WIDE", "BYE", "TEST", "OVER"] },
+    { "title": "Indian cricket grounds", "words": ["WANKHEDE", "CHEPAUK", "KOTLA", "MOTERA"] }
+  ] },
+  { "groups": [
+    { "title": "Wild cats", "words": ["LEOPARD", "CHEETAH", "PANTHER", "LYNX"] },
+    { "title": "Indian trains", "words": ["RAJDHANI", "SHATABDI", "DURONTO", "TEJAS"] },
+    { "title": "Fighter jets", "words": ["RAFALE", "SUKHOI", "MIRAGE", "JAGUAR"] },
+    { "title": "Indian missiles", "words": ["AGNI", "PRITHVI", "BRAHMOS", "AKASH"] }
+  ] },
+  { "groups": [
+    { "title": "Board games", "words": ["LUDO", "CARROM", "CHESS", "SCRABBLE"] },
+    { "title": "Football positions", "words": ["STRIKER", "GOALIE", "DEFENDER", "WINGER"] },
+    { "title": "Gully games", "words": ["KABADDI", "LAGORI", "GILLI", "KHOKHO"] },
+    { "title": "Things you roll", "words": ["DICE", "EYES", "SLEEVES", "DOUGH"] }
+  ] },
+  { "groups": [
+    { "title": "Trees", "words": ["NEEM", "PEEPAL", "TEAK", "GULMOHAR"] },
+    { "title": "Bollywood franchises", "words": ["DHOOM", "GOLMAAL", "DABANGG", "SINGHAM"] },
+    { "title": "India's national symbols", "words": ["TIGER", "PEACOCK", "LOTUS", "BANYAN"] },
+    { "title": "Goes into a paan", "words": ["SUPARI", "KATTHA", "CHUNA", "GULKAND"] }
+  ] },
+  { "groups": [
+    { "title": "On the bed", "words": ["PILLOW", "BLANKET", "QUILT", "MATTRESS"] },
+    { "title": "In a newspaper", "words": ["HEADLINE", "EDITORIAL", "CARTOON", "CROSSWORD"] },
+    { "title": "Quarrels", "words": ["FIGHT", "SPAT", "TIFF", "SCRAP"] },
+    { "title": "In a spreadsheet", "words": ["CELL", "ROW", "COLUMN", "SHEET"] }
+  ] },
+  { "groups": [
+    { "title": "Months", "words": ["APRIL", "JUNE", "JULY", "AUGUST"] },
+    { "title": "Nothing", "words": ["NIL", "ZILCH", "NOUGHT", "ZERO"] },
+    { "title": "Tennis talk", "words": ["LOVE", "DEUCE", "FAULT", "RALLY"] },
+    { "title": "Protests", "words": ["MARCH", "DHARNA", "BANDH", "STRIKE"] }
+  ] },
+  { "groups": [
+    { "title": "Diwali", "words": ["DIYA", "RANGOLI", "PATAKHA", "MITHAI"] },
+    { "title": "Electric lights", "words": ["BULB", "TUBELIGHT", "FLOODLIGHT", "SPOTLIGHT"] },
+    { "title": "Fabric patterns", "words": ["STRIPES", "CHECKS", "PAISLEY", "FLORAL"] },
+    { "title": "FIRE___", "words": ["WORKS", "FLY", "PLACE", "WALL"] }
+  ] }
+]

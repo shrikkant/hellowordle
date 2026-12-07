@@ -46,3 +46,20 @@ export function fetchGame(puzzleNumber: number): Promise<ServerGame> {
 export function fetchStats(): Promise<Stats> {
   return request('/api/stats');
 }
+
+// Chaukdi (four groups of four) keeps its own results and stats on the server.
+export function postChaukdiGame(puzzleNumber: number, won: boolean, mistakes: number, board: string[][]): Promise<{ ok: boolean }> {
+  return request('/api/chaukdi/games', { method: 'POST', body: JSON.stringify({ puzzleNumber, won, mistakes, board }) });
+}
+
+export type ServerChaukdiGame =
+  | { found: false }
+  | { found: true; won: boolean; mistakes: number; board: string[][] };
+
+export function fetchChaukdiGame(puzzleNumber: number): Promise<ServerChaukdiGame> {
+  return request(`/api/chaukdi/games/${puzzleNumber}`);
+}
+
+export function fetchChaukdiStats(): Promise<Stats> {
+  return request('/api/chaukdi/stats');
+}

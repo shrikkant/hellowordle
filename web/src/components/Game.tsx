@@ -16,6 +16,8 @@ import HowToPlay from './HowToPlay';
 import StatsPanel from './StatsPanel';
 import Archive from './Archive';
 import Modal from './Modal';
+import AccountModal from './AccountModal';
+import GameTabs from './GameTabs';
 
 const WIN_TOASTS = ['Chha gaye!', 'Zabardast!', 'Kya baat hai!', 'Shabash!', 'Badhiya!', 'Bach gaye!'];
 
@@ -274,6 +276,7 @@ export default function Game() {
         onSettings={() => setShowSettings(true)}
         onAccount={() => setShowAccount(true)}
       />
+      <GameTabs active="word" />
       {puzzleNumber !== today && (
         <div className="archive-banner">
           <span>
@@ -360,41 +363,16 @@ export default function Game() {
         </Modal>
       )}
       {showAccount && (
-        <Modal onClose={() => setShowAccount(false)}>
-          <div className="stats">
-            <h2>Account</h2>
-            {user ? (
-              <div className="signin-cta">
-                <img className="avatar" src={user.picture} alt="" style={{ width: 56, height: 56 }} referrerPolicy="no-referrer" />
-                <span>
-                  Signed in as <b>{user.name}</b>
-                </span>
-                <span style={{ color: 'var(--gray)', fontSize: 13 }}>{user.email}</span>
-                <button
-                  className="link-btn"
-                  onClick={() => {
-                    signOut();
-                    setServerStats(null);
-                  }}
-                >
-                  Sign out
-                </button>
-              </div>
-            ) : configured ? (
-              <div className="signin-cta">
-                <span>Sign in with Google to save your stats across devices.</span>
-                <div ref={renderButton} />
-              </div>
-            ) : (
-              <div className="signin-cta">
-                <span>
-                  Google Sign-In isn’t configured yet. Set <code>NEXT_PUBLIC_GOOGLE_CLIENT_ID</code> in{' '}
-                  <code>web/.env</code> — see the README.
-                </span>
-              </div>
-            )}
-          </div>
-        </Modal>
+        <AccountModal
+          user={user}
+          configured={configured}
+          renderButton={renderButton}
+          onSignOut={() => {
+            signOut();
+            setServerStats(null);
+          }}
+          onClose={() => setShowAccount(false)}
+        />
       )}
     </div>
     </>

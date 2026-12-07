@@ -11,6 +11,8 @@ interface StatsPanelProps {
   renderButton: (el: HTMLElement | null) => void;
   onSignIn: () => void; // fallback when Google Sign-In isn't configured
   onSignOut: () => void;
+  distTitle?: string;
+  buckets?: number[]; // distribution keys, in display order
 }
 
 export default function StatsPanel({
@@ -23,6 +25,8 @@ export default function StatsPanel({
   renderButton,
   onSignIn,
   onSignOut,
+  distTitle = 'Guess Distribution',
+  buckets = [1, 2, 3, 4, 5, 6],
 }: StatsPanelProps) {
   const max = Math.max(1, ...Object.values(stats.distribution));
   return (
@@ -47,9 +51,9 @@ export default function StatsPanel({
             <div className="label">Max Streak</div>
           </div>
         </div>
-        <h2>Guess Distribution</h2>
+        <h2>{distTitle}</h2>
         <div className="dist">
-          {[1, 2, 3, 4, 5, 6].map((n) => {
+          {buckets.map((n) => {
             const count = stats.distribution[n] ?? 0;
             const pct = Math.max(8, Math.round((count / max) * 100));
             return (
