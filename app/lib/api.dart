@@ -26,6 +26,9 @@ class ApiException implements Exception {
 class Api {
   /// Runs the Google sign-in flow and exchanges the ID token for an app JWT.
   /// Returns {token, user}. Throws [ApiException] with a readable message.
+  /// Whether this build can sign in at all (a Google client ID was compiled in).
+  static bool get googleConfigured => _googleServerClientId.isNotEmpty;
+
   static Future<Map<String, dynamic>> signInWithGoogle() async {
     GoogleSignInAccount account;
     if (_googleServerClientId.isEmpty) {

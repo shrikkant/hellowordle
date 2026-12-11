@@ -71,6 +71,9 @@ class Store {
         }));
   }
 
+  /// Whether puzzle [n] has been started on this device.
+  bool hasGame(int n) => _prefs.containsKey('game-$n');
+
   /// Restores guesses/status into [g] from its puzzle's saved slot, if any.
   void restoreInto(GameState g) {
     final raw = _prefs.getString('game-${g.puzzleNumber}');

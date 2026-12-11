@@ -393,6 +393,9 @@ export default function ChaukdiGame() {
           results={getResults()}
           onPick={switchPuzzle}
           onClose={() => setShowArchive(false)}
+          signInToPlay={!user && configured}
+          hasSaved={(n) => !!loadGame(n)}
+          renderButton={renderButton}
           dateOf={getPuzzleDate}
           solvedLabel={(r) => (r.guesses ? `${r.guesses} mistake${r.guesses === 1 ? '' : 's'}` : 'Flawless')}
         />

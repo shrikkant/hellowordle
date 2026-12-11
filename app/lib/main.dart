@@ -133,6 +133,9 @@ class _GameScreenState extends State<GameScreen> {
       current: g.puzzleNumber,
       results: _store!.results(),
       onPick: _switchPuzzle,
+      signInToPlay: _store!.user == null && Api.googleConfigured,
+      hasSaved: _store!.hasGame,
+      onSignIn: _signIn,
     );
   }
 
@@ -284,7 +287,8 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  Future<void> _signIn() async {
+  /// Returns whether the player ended up signed in.
+  Future<bool> _signIn() async {
     try {
       final res = await Api.signInWithGoogle();
       setState(() {
@@ -292,11 +296,13 @@ class _GameScreenState extends State<GameScreen> {
         _store!.user = res['user'] as Map<String, dynamic>;
       });
       _toast('Signed in');
+      return true;
     } on ApiException catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.message)));
       }
+      return false;
     }
   }
 

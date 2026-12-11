@@ -315,6 +315,9 @@ export default function Game() {
           results={getResults()}
           onPick={switchPuzzle}
           onClose={() => setShowArchive(false)}
+          signInToPlay={!user && configured}
+          hasSaved={(n) => !!loadGame(n)}
+          renderButton={renderButton}
         />
       )}
       {showHelp && (
